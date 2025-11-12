@@ -1,0 +1,91 @@
+﻿@model MVC_Project.Models.CompanyInsert
+@{
+    ViewBag.Title = "Insertcompany_Pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Insert Company Details</h2>
+<div>
+    @using (Html.BeginForm("Insertcompany_click", "CompanyReg", FormMethod.Post))
+    {
+        <div>
+            <label>Name:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.name)
+            @Html.ValidationMessageFor(m => m.name)
+        </div>
+        <div>
+            <label>Email:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.email)
+            @Html.ValidationMessageFor(m => m.email)
+        </div>
+
+        <div>
+            <label>Address:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.addr)
+            @Html.ValidationMessageFor(m => m.addr)
+        </div>
+
+        <div>
+            <label>Phone:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.phone)
+            @Html.ValidationMessageFor(m => m.phone)
+        </div>
+
+        <div>
+            <label>Website Link:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.website)
+            @Html.ValidationMessageFor(m => m.website)
+        </div>
+
+        <div>
+            <label>Company Description:</label>
+        </div>
+        <div>
+            @Html.TextAreaFor(m => m.description)
+            @Html.ValidationMessageFor(m => m.description)
+        </div>
+
+        <div>
+            <label>Username:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.uname)
+            @Html.ValidationMessageFor(m => m.uname)
+        </div>
+
+        <div>
+            <label>Password:</label>
+        </div>
+        <div>
+            @Html.PasswordFor(m => m.pass)
+            @Html.ValidationMessageFor(m => m.pass)
+        </div>
+
+        <div>
+            <label>Confirm Password:</label>
+        </div>
+        <div>
+            @Html.PasswordFor(m => m.cpassword)
+            @Html.ValidationMessageFor(m => m.cpassword)
+        </div>
+
+        <div>
+            <label>Submit</label>
+        </div>
+        <input type="submit" value="Insert" />
+        @Html.DisplayFor(m=>m.msg)
+
+
+    }
+</div>
+

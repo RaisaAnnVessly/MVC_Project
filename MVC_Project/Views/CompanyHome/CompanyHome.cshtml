@@ -1,0 +1,60 @@
+﻿@model IEnumerable<MVC_Project.Models.CompanyHome>
+@{
+    ViewBag.Title = "CompanyHome";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>CompanyHome</h2>
+<div>
+    @using (Html.BeginForm("CompanyHome", "CompanyHome", FormMethod.Get))
+    {
+
+        <div>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Job Id</th>
+                        <th>Job Title</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Qualification</th>
+                        <th>Experience</th>
+                        <th>Skills</th>
+                        <th>Profile Image</th>
+                        <th>Resume</th>
+                        <th>Applied Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var a in Model)
+                    {
+                        <tr>
+                            <td>@a.job_id</td>
+                            <td>@a.job_title</td>
+                            <td>@a.name</td>
+                            <td>@a.email</td>
+                            <td>@a.phone</td>
+                            <td>@a.qualification</td>
+                            <td>@a.experience</td>
+                            <td>@a.skills</td>
+                            <td>
+                                <img src="@Url.Content("~/PHS/" + a.profile_img)" width="60" height="60" />
+                            </td>
+                            <td>
+                                <a href="@Url.Content("~/Resume/" + a.cv)" target="_blank">View</a>
+                            </td>
+                            <td>@a.app_date.ToString("dd/MM/yyyy")</td>
+                            <td>@a.job_status</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+        <div>
+            <a href="@Url.Action("Job_Pageload", "JobInsert")" class="btn btn-success">Add Job</a>
+        </div>
+    }
+</div>
+

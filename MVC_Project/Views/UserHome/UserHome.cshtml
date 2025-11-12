@@ -1,0 +1,84 @@
+﻿@model IEnumerable<MVC_Project.Models.JobInsert> 
+<h2>Welcome to Your Homepage</h2>
+
+
+
+<h3>Your Applied Jobs</h3>
+
+<div>
+    @using (Html.BeginForm("UserHome", "UserHome", FormMethod.Get))
+    {
+        <div>
+            @if (Model != null && Model.Any())
+            {
+                <table class="table table-bordered">
+                    <tr>
+                        <th>Title</th>
+                        <th>Type</th>
+                        <th>Company Id</th>
+                        <th>Skills</th>         
+                        <th>Experience</th>
+                        <th>Location</th>
+                        <th>Salary</th>
+                        <th></th>
+                    </tr>
+                    @foreach (var job in Model)
+                    {
+                        <tr>
+                            <td>@job.jtitle</td>
+                            <td>@job.jtype</td>
+                            <td>@job.c_id</td>
+                            <td>@job.skills</td>
+                            <td>@job.exp</td>
+                            <td>@job.job_stat</td>
+                            <td>@job.loc</td>
+                            <td>@job.sal</td>
+                        </tr>
+                    }
+                </table>
+            }
+            else
+            {
+                <p>You haven’t applied for any jobs yet.</p>
+            }
+        </div>
+
+        <div>
+            <a href="@Url.Action("Job_Display", "JobDisplay")" class="btn btn-success">View All Jobs</a>
+        </div>
+    }
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@*@model MVC_Project.Models.LoginCls*@
+@*@{
+        ViewBag.Title = "UserHome";
+        Layout = "~/Views/Shared/_Layout.cshtml";
+    }
+
+    <h2>UserHome</h2>
+    <div class="mb-3 text-end">
+        <a href="@Url.Action("Job_Display", "JobDisplay")" class="btn btn-success">
+            View Jobs
+        </a>
+    </div>*@

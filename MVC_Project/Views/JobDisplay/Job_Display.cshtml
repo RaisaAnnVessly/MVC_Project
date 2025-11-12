@@ -1,0 +1,88 @@
+﻿@model MVC_Project.Models.Jobsearch
+
+@{
+    ViewBag.Title = "Job_Display";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Job_Display</h2>
+
+<div>
+    @using (Html.BeginForm("searchjob_click", "JobDisplay", FormMethod.Post))
+    {
+        <table style="width: 100% ; border: 1px solid lightgray; background-color:LightGray;">
+            <tr>
+                <td style="width:25%; padding-right:10px;">
+                    @Html.TextBoxFor(m => m.insertse.jtype,
+                     new { @style = "width:100%;", placeholder = "Job Type" })
+                </td>
+
+                <td style="width:25%; padding-right:10px;">
+                    @Html.TextBoxFor(m => m.insertse.skills,
+                     new { @style = "width:100%;", placeholder = "Skills" })
+                </td>
+
+                <td style="width:25%; padding-right:10px;">
+                    @Html.TextBoxFor(m => m.insertse.experience,
+                     new { @style = "width:100%;", placeholder = "Experience" })
+                </td>
+
+                <td style="width:25%; padding-right:10px;">
+                    @Html.TextBoxFor(m => m.insertse.location,
+                     new { @style = "width:100%;", placeholder = "Location" })
+                </td>
+
+                <td style="width:25%;text-align:right;">
+                    <input type="submit" value="Search"
+                           class="buttons" style="background-color:navy;color:white;padding:5px 10px;" />
+
+                </td>
+
+            </tr>
+
+        </table>
+    }
+
+</div>
+
+<div>
+    @using (Html.BeginForm("Job_Display", "JobDisplay", FormMethod.Get))
+    {
+        <table class="table table-bordered table-striped" style="width:100%; margin:auto;">
+            <thead>
+                <tr style="background-color:#f2f2f2;">
+                    @*<th>Job Id</th>*@
+                    <th>Company Id</th>
+                    <th>Job Title</th>
+                    <th>Job Type</th>
+                    <th>Skills</th>
+                    <th>Experience</th>
+                    <th>Status</th>
+                    <th>Last Date</th>
+                    <th>Location</th>
+                    <th>Salary</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var job in Model.selectjob)
+                {
+                    <tr>
+                        <td>@job.c_id</td>
+                        <td>@job.jtitle</td>
+                        <td>@job.jtype</td>
+                        <td>@job.skills</td>
+                        <td>@job.experience</td>
+                        <td>@job.job_status</td>
+                        <td>@job.last_date.ToShortDateString()</td>
+                        <td>@job.location</td>
+                        <td>@job.salary</td>
+                        <td>@Html.ActionLink("ApplyNow", "Application_load",
+                        "Application", new { jid = job.job_id, cid = job.c_id }, new {@class="button"})
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

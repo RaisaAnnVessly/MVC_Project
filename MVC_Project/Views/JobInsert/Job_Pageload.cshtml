@@ -1,0 +1,89 @@
+﻿@model MVC_Project.Models.JobInsert
+
+@{
+    ViewBag.Title = "Job_Pageload";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Insert Job details</h2>
+<div>
+    @using (Html.BeginForm("Job_Click", "JobInsert", FormMethod.Post))
+    {
+
+        <div>
+            <label>Job Title:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.jtitle)
+            @Html.ValidationMessageFor(m => m.jtitle)
+        </div>
+
+        <div>
+            <label>Job Type:</label>
+        </div>
+        <div>
+            @Html.DropDownListFor(m => m.jtype, new List<SelectListItem>
+            {
+                new SelectListItem { Text = "Full Time", Value = "Full Time" },
+                new SelectListItem { Text = "Part Time", Value = "Part Time" },
+                new SelectListItem { Text = "Internship", Value = "Internship" },
+                new SelectListItem { Text = "Contract", Value = "Contract" }
+            }, "Select Job Type")
+            @Html.ValidationMessageFor(m => m.jtype)
+        </div>
+
+        <div>
+            <label>Skills:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.skills)
+            @Html.ValidationMessageFor(m => m.skills)
+        </div>
+
+        <div>
+            <label>Experience:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.exp)
+            @Html.ValidationMessageFor(m => m.exp)
+        </div>
+
+        <div>
+            <label>Job Status:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.job_stat)
+            @Html.ValidationMessageFor(m => m.job_stat)
+        </div>
+
+        <div>
+            <label>Last Date:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.lst_date, new { @type = "date" })
+        </div>
+
+        <div>
+            <label>Location:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.loc)
+            @Html.ValidationMessageFor(m => m.loc)
+        </div>
+
+        <div>
+            <label>Salary:</label>
+        </div>
+        <div>
+            @Html.TextBoxFor(m => m.sal)
+            @Html.ValidationMessageFor(m => m.sal)
+        </div>
+
+        <div>
+            <input type="submit" value="Submit" />
+            @Html.DisplayFor(m => m.msg)
+        </div>
+
+    }
+</div>
+

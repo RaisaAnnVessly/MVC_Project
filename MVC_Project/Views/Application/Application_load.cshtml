@@ -1,0 +1,57 @@
+﻿@model MVC_Project.Models.Applicationcls
+
+@{
+    ViewBag.Title = "Application_load";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div style="width: 40%; margin: 50px auto; background-color: white; padding: 30px; border-radius: 10px; box-shadow: 0 0 10px lightgray;">
+    @foreach (var job in Model.selectjobdetails)
+    {
+        <h2 style="text-align:center; color:#003366;">@job.jtitle</h2>
+        <hr />
+        <p><b>Job Type :</b> @job.jtype</p>
+        <p><b>Experience :</b> @job.experience</p>
+        <p><b>Skills :</b> @job.skills</p>
+        <p><b>Salary :</b> @job.salary</p>
+        <p><b>Last Date :</b> @job.last_date.ToShortDateString()</p>
+        <p><b>Location :</b> @job.location</p>
+    }
+
+    <hr />
+
+    @if (ViewBag.isapplied != null)
+    {
+        <button class="btn btn-primary" style="width:100%; background-color:blue; color:white;" disabled>Already Applied</button>
+    }
+    else
+    {
+<div>
+    @using (Html.BeginForm("Application_click", "Application", FormMethod.Post, new { enctype = "multipart/form-data" }))
+    {
+        <div class="form-group" style="margin-bottom:15px;">
+            <label><b>Add Resume</b></label><br />
+            <input type="file" name="file" class="form-control" required />
+        </div>
+        <button type="submit" class="btn btn-success" style="width:100%; background-color:blue; color:white;">Apply</button>
+    }
+
+    @{
+        if (ViewBag.msg != null)
+        {
+            <p>@ViewBag.msg</p>
+        }
+    }
+    @if (!string.IsNullOrEmpty(Model.msg))
+    {
+        <script>
+            alert('@Model.msg');
+            window.location.href = '/JobDisplay/Job_Display'; // redirect after showing alert
+        </script>
+    }
+
+
+</div>
+       
+    }
+</div>
